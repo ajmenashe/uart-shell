@@ -89,3 +89,8 @@ python3 -m venv .venv && .venv/bin/pip install -r tests/requirements.txt
 |---|---|---|
 | Flash | 2074 bytes | 32 KB |
 | RAM (static) | 80 bytes | 2 KB |
+
+## How I used AI tools
+Built with Claude Code as a pair programmer and tutor. I made logic decisions, Claude
+wrote the code, and I manually went over it. I required tests for each feature, decided
+what they cover, and manually verified the test results on Ubuntu, CI and Wokwi.
