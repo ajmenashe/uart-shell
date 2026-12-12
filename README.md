@@ -5,6 +5,30 @@ with no operating system and no Arduino library.
 
 ![Demo](docs/demo.gif)
 
+## How it works
+
+The main loop does two things, over and over: it handles any typed
+characters, and it toggles the LED if a blink is due.
+
+Two interrupts feed it, and each only stores data:
+
+- **Serial input:** each received byte goes into a 32-byte ring buffer.
+- **Timer:** Timer0 adds 1 to a counter every millisecond.
+
+The shell reads bytes from the buffer and collects them into a line. On
+Enter, it looks up the first word in a command table. Blinking compares
+the millisecond counter with the time of the last toggle instead of
+pausing, so the shell keeps responding.
+
+| File | What it does |
+|---|---|
+| `src/main.c` | Setup and main loop |
+| `src/uart.c` | Serial driver and receive interrupt |
+| `src/ringbuf.c` | Ring buffer for received bytes |
+| `src/shell.c` | Line input and commands |
+| `src/timer.c` | 1 ms timer |
+| `src/gpio.c` | LED control and blinking |
+
 ## Commands
 
 | Command | What it does |
