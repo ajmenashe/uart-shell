@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain and simulator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-avr avr-libc binutils-avr simavr libsimavr-dev libelf-dev
+      - name: Build firmware
+        run: make
+      - name: Host unit tests
+        run: make test-unit
+      - name: Simulator tests
+        run: make test-sim

@@ -1,0 +1,6 @@
+[wokwi]
+version = 1
+firmware = "build/shell.hex"
+elf = "build/shell.elf"
+# Exposes the simulated serial port so tests/test_shell.py can connect
+rfc2217ServerPort = 4000
